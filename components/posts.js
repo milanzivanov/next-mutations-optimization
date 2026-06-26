@@ -4,12 +4,30 @@ import { formatDate } from "@/lib/format";
 import LikeButton from "./like-icon";
 import { togglePostLikeStatus } from "@/actions/posts";
 import { useOptimistic } from "react";
+import Image from "next/image";
+
+function imageLoader(config) {
+  // console.log("imageLoader config:", config);
+  const urlStart = config.src.split("upload/")[0];
+  const urlEnd = config.src.split("upload/")[1];
+  const transformations = `w_${config.width},q_${config.quality || 75}`;
+  config.src = `${urlStart}upload/${transformations}/${urlEnd}`;
+  return config.src;
+}
 
 function Post({ post, action }) {
   return (
     <article className="post">
       <div className="post-image">
-        <img src={post.image} alt={post.title} />
+        <Image
+          loader={imageLoader}
+          src={post.image}
+          alt={post.title}
+          fill
+          quality={75}
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          loading="eager"
+        />
       </div>
       <div className="post-content">
         <header>

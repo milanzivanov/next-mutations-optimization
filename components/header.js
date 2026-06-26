@@ -6,8 +6,14 @@ export default function Header() {
   return (
     <header id="main-header">
       <Link href="/">
-        <img src={logo.src} alt="Mobile phone with posts feed on it" />
-        {/* <Image src={logo} width={20} alt="Mobile phone with posts feed on it" /> */}
+        <Image
+          src={logo}
+          width={50}
+          height={50}
+          priority
+          quality={100}
+          alt="Mobile phone with posts feed on it"
+        />
       </Link>
       <nav>
         <ul>
